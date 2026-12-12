@@ -30,12 +30,55 @@
     <p>Undergraduate in Computer Science and Technology</p>
     <p class="entry-detail">ACM Honors Class · Second-year student</p>
   </section>
-  <section class="cv-section" id="interests"><h2>Research Interests</h2><p>My interests lie in computer systems and compilers, with a focus on program analysis, intermediate representations, code generation and their interaction with processor architecture. Through RISC-V core design, compiler construction and CPU/GPU programming, I explore how software and hardware choices affect execution efficiency. I am particularly interested in optimizations that remain effective under practical constraints on memory, parallelism and hardware resources.</p></section>
+  <section class="cv-section" id="interests"><h2>Research Interests</h2><p><strong>Compiler Optimization, Machine Learning Systems, and Hardware-Software Co-Design</strong>, with particular interests in hardware-aware compilation, workload mapping, and efficient machine learning inference.</p></section>
   <section class="cv-section" id="projects"><h2>Selected Projects</h2>
-    <article class="cv-project"><div class="entry-heading"><h3><a href="https://github.com/WyEhNf/flash-chroma" target="_blank" rel="noopener noreferrer">flash-chroma<span class="external-mark" aria-hidden="true"> ↗</span></a></h3><span class="project-stack">C++17 · Python · AVX2 · OpenMP</span></div><p>Reduces LUT storage by fitting 256³ tables to 17³–33³ grids in Python; combines AVX2/OpenMP C++ mapping with exhaustive RGB8 runtime checks.</p></article><article class="cv-project"><div class="entry-heading"><h3><a href="https://github.com/WyEhNf/Verilog_CPU" target="_blank" rel="noopener noreferrer">RISC-V OoO Core<span class="external-mark" aria-hidden="true"> ↗</span></a></h3><span class="project-stack">Verilog · RISC-V · Verilator · Yosys · OpenSTA</span></div><p>Configurable Verilog RV32IM core with register renaming and out-of-order execution, supporting area–performance trade-offs and RTL/gate-level validation.</p></article><article class="cv-project"><div class="entry-heading"><h3><a href="https://github.com/WyEhNf/Rustless" target="_blank" rel="noopener noreferrer">Rustless<span class="external-mark" aria-hidden="true"> ↗</span></a></h3><span class="project-stack">C++17/20 · ANTLR4 · LLVM IR · RISC-V</span></div><p>C++/ANTLR4 compiler for Rx, combining LLVM IR generation with a custom RV32IM backend, SSA optimizations, inlining and register allocation.</p></article><article class="cv-project"><div class="entry-heading"><h3><a href="https://github.com/WyEhNf/RayTracer" target="_blank" rel="noopener noreferrer">RayTracer<span class="external-mark" aria-hidden="true"> ↗</span></a></h3><span class="project-stack">Rust · wgpu · WGSL · BVH · MIS</span></div><p>Rust/wgpu path tracer combining GPU parallelism, BVH traversal and multiple importance sampling to accelerate rendering and reduce sampling noise.</p></article><article class="cv-project"><div class="entry-heading"><h3><a href="https://github.com/WyEhNf/Pacman" target="_blank" rel="noopener noreferrer">Pacman<span class="external-mark" aria-hidden="true"> ↗</span></a></h3><span class="project-stack">Python · PyTorch · PPO · Deep RL</span></div><p>Unified Python/PyTorch benchmark for Decision Transformer, DAgger+DQN and PPO+GAE, with a shared Pacman simulator and vectorized rollouts for parallel training.</p></article>
+    
+      <article class="cv-project">
+        <div class="entry-heading">
+          <h3><a href="https://github.com/WyEhNf/Rustless" target="_blank" rel="noopener noreferrer">Rustless<span class="external-mark" aria-hidden="true"> ↗</span></a></h3>
+          <span class="project-stack"><em>C++ · ANTLR4 · LLVM IR</em></span>
+        </div>
+        <p>Independently developed an optimizing compiler for a Rust subset with LLVM IR generation and a custom RV32IM backend. Implemented SSA-based optimizations, cross-iteration load reuse, and graph-coloring register allocation. Achieved a <strong>1.118× geometric mean speedup</strong> over the Rust reference across 13 simulated benchmarks.</p>
+      </article>
+    
+      <article class="cv-project">
+        <div class="entry-heading">
+          <h3><a href="https://github.com/WyEhNf/LoomRV" target="_blank" rel="noopener noreferrer">LoomRV<span class="external-mark" aria-hidden="true"> ↗</span></a></h3>
+          <span class="project-stack"><em>Verilog · Verilator · Yosys</em></span>
+        </div>
+        <p>Co-designed a dual-issue out-of-order RV32IM core achieving <strong>1.12 IPC</strong> across six benchmarks. Extended the design to a heterogeneous five-core cluster, achieving <strong>38.1% higher throughput</strong> than the best dual-core baseline under fixed area and bandwidth constraints in RTL simulation with offline scheduling on 24-job batches.</p>
+      </article>
+    
+      <article class="cv-project">
+        <div class="entry-heading">
+          <h3><a href="https://github.com/WyEhNf/flash-chroma" target="_blank" rel="noopener noreferrer">FlashChroma<span class="external-mark" aria-hidden="true"> ↗</span></a></h3>
+          <span class="project-stack"><em>C++ · AVX2 · OpenMP</em></span>
+        </div>
+        <p>Co-developed a four-stage color mapping pipeline using precomputed lookup tables. Optimized irregular memory accesses and RGB packing through independent scalar loads and AVX2 vector operations, achieving <strong>1.55× the throughput</strong> of an AVX2 gather baseline with preallocated output on a single thread.</p>
+      </article>
+    
+      <article class="cv-project">
+        <div class="entry-heading">
+          <h3><a href="https://github.com/WyEhNf/RayTracer" target="_blank" rel="noopener noreferrer">RayTracer<span class="external-mark" aria-hidden="true"> ↗</span></a></h3>
+          <span class="project-stack"><em>Rust · wgpu · WGSL</em></span>
+        </div>
+        <p>Built a GPU path tracer that stores its bounding volume hierarchy in a flat array. Each ray traverses the tree near-first with an explicit stack, so an early hit can rule out farther geometry. The shader combines light and material sampling to reduce noise around small light sources.</p>
+      </article>
+    
+      <article class="cv-project">
+        <div class="entry-heading">
+          <h3><a href="https://github.com/WyEhNf/Pacman" target="_blank" rel="noopener noreferrer">Pacman<span class="external-mark" aria-hidden="true"> ↗</span></a></h3>
+          <span class="project-stack"><em>Python · PyTorch</em></span>
+        </div>
+        <p>Encoded each ghost’s pursuit target and predicted next move in an 18-channel observation for a PPO agent. Across 500 full games, the agent cleared the maze 99.8% of the time.</p>
+      </article>
+    
   </section>
   <section class="cv-section" id="awards"><h2>Honors &amp; Awards</h2>
-    <div class="cv-award"><span class="award-symbol" aria-hidden="true"><svg class="award-medal award-medal--gold" viewBox="0 0 44 54" fill="none" aria-hidden="true" focusable="false">
+    
+      <div class="cv-award">
+        <span class="award-symbol" aria-hidden="true">
+          <svg class="award-medal award-medal--gold" viewBox="0 0 44 54" fill="none" aria-hidden="true" focusable="false">
   <defs><linearGradient id="medal-gold" x1="8" y1="18" x2="37" y2="47" gradientUnits="userSpaceOnUse"><stop stop-color="#ead39a"/><stop offset=".52" stop-color="#c6a45b"/><stop offset="1" stop-color="#9c7735"/></linearGradient></defs>
   <path d="M9 3h9l8 22-9 4L9 3Z" fill="currentColor" opacity=".35"/>
   <path d="M26 3h9l-8 26-9-4L26 3Z" fill="currentColor" opacity=".7"/>
@@ -44,7 +87,31 @@
   <circle cx="22" cy="36" r="11.5" stroke="white" stroke-opacity=".65" stroke-width=".8"/>
   <path d="m22 29.5 1.8 3.8 4.2.6-3 3 .7 4.1-3.7-2-3.7 2 .7-4.1-3-3 4.2-.6 1.8-3.8Z" fill="currentColor"/>
 </svg>
-</span><div class="award-main"><h3>Huawei Annual Hackathon Challenge</h3><p>flash-chroma · with Shen Ni &amp; Huang Rui</p></div><span class="award-rank">First Prize</span></div><div class="cv-award"><span class="award-symbol" aria-hidden="true"><svg class="award-medal award-medal--silver" viewBox="0 0 44 54" fill="none" aria-hidden="true" focusable="false">
+
+        </span>
+        <div class="award-main"><h3>Huawei Annual Hackathon Challenge</h3><p>FlashChroma · with Shen Ni &amp; Huang Rui</p></div>
+        <span class="award-rank">First Prize</span>
+      </div>
+    
+      <div class="cv-award">
+        <span class="award-symbol" aria-hidden="true">
+          <svg class="award-trophy" viewBox="0 0 44 54" fill="none" aria-hidden="true" focusable="false">
+  <path d="M11 12H3v4c0 7 5 12 13 13m17-17h8v4c0 7-5 12-13 13" stroke="#87929f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M10 8h24l-2 13c-1 8-5 13-10 13s-9-5-10-13L10 8Z" fill="#c2c9d1" stroke="#687686" stroke-width="1.5"/>
+  <path d="M14 12l1.5 9c.5 3 1.5 5 3 7" stroke="#eef0f3" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M20 34h4v6c0 2 2 4 5 5H15c3-1 5-3 5-5v-6Z" fill="#87929f"/>
+  <rect x="11" y="45" width="22" height="4" rx="1" fill="#687686"/>
+</svg>
+
+          
+        </span>
+        <div class="award-main"><h3>ICPC Zhejiang Provincial</h3></div>
+        <span class="award-rank">Runner-up (Starred)</span>
+      </div>
+    
+      <div class="cv-award">
+        <span class="award-symbol" aria-hidden="true">
+          <svg class="award-medal award-medal--silver" viewBox="0 0 44 54" fill="none" aria-hidden="true" focusable="false">
   <defs><linearGradient id="medal-silver" x1="8" y1="18" x2="37" y2="47" gradientUnits="userSpaceOnUse"><stop stop-color="#eef0f3"/><stop offset=".52" stop-color="#b8bfc8"/><stop offset="1" stop-color="#87929f"/></linearGradient></defs>
   <path d="M9 3h9l8 22-9 4L9 3Z" fill="currentColor" opacity=".35"/>
   <path d="M26 3h9l-8 26-9-4L26 3Z" fill="currentColor" opacity=".7"/>
@@ -53,10 +120,31 @@
   <circle cx="22" cy="36" r="11.5" stroke="white" stroke-opacity=".65" stroke-width=".8"/>
   <path d="m22 29.5 1.8 3.8 4.2.6-3 3 .7 4.1-3.7-2-3.7 2 .7-4.1-3-3 4.2-.6 1.8-3.8Z" fill="currentColor"/>
 </svg>
-</span><div class="award-main"><h3>ICPC Regional Contest</h3></div><span class="award-rank">Silver Medal</span></div><div class="cv-award"><span class="award-symbol" aria-hidden="true"></span><div class="award-main"><h3>Zhiyuan Honors Scholarship</h3><p>Shanghai Jiao Tong University</p></div></div>
+
+        </span>
+        <div class="award-main"><h3>ICPC Regional Contest</h3></div>
+        <span class="award-rank">Silver Medal</span>
+      </div>
+    
+      <div class="cv-award">
+        <span class="award-symbol" aria-hidden="true">
+          
+        </span>
+        <div class="award-main"><h3>Zhiyuan Honors Scholarship</h3><p>Shanghai Jiao Tong University</p></div>
+        
+      </div>
+    
+      <div class="cv-award">
+        <span class="award-symbol" aria-hidden="true">
+          
+        </span>
+        <div class="award-main"><h3>Outstanding Undergraduate Scholarship</h3><p>Shanghai Jiao Tong University</p></div>
+        
+      </div>
+    
   </section>
   <section class="cv-section" id="teaching"><h2>Teaching Experience</h2><div class="entry-heading"><h3>Teaching Assistant</h3><span class="entry-date">Fall 2026 · Academic Year 2026–2027</span></div><p><a href="https://oc.sjtu.edu.cn/courses/97493" target="_blank" rel="noopener noreferrer">CS1950-01 · Great Ideas in Computer Science<span class="external-mark" aria-hidden="true"> ↗</span></a></p></section>
-  <section class="cv-section" id="skills"><h2>Technical Skills</h2><dl class="cv-skills"><div><dt>Languages</dt><dd>C / C++ · Rust · Python · Verilog · WGSL</dd></div><div><dt>Systems &amp; Compilers</dt><dd>RISC-V / OoO · ANTLR4 / LLVM IR · SIMD / OpenMP · Verilator / Yosys / OpenSTA</dd></div><div><dt>Graphics &amp; Learning</dt><dd>wgpu / GPU Compute · Path Tracing / BVH / MIS · LUT Fitting · PyTorch / Deep RL</dd></div><div><dt>Tooling</dt><dd>Linux / WSL · CMake / Cargo · Git / GitHub Actions · Docker</dd></div></dl></section>
+  <section class="cv-section" id="skills"><h2>Technical Skills</h2><dl class="cv-skills"><div><dt>Languages</dt><dd>C / C++ · Rust · Python · Verilog</dd></div><div><dt>Systems</dt><dd>RISC-V core design · RTL verification</dd></div><div><dt>Compilers</dt><dd>SSA optimization · Code generation · Register allocation</dd></div></dl></section>
 </article>
 </main>
 </body>
